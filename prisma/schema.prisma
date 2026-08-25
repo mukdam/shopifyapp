@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model SmtpSetting {
+  id                   String   @id @default(uuid())
+  shop                 String   @unique
+  host                 String   @default("")
+  port                 Int      @default(587)
+  secure               Boolean  @default(false)
+  user                 String   @default("")
+  password             String   @default("")
+  fromEmail            String   @default("")
+  fromName             String   @default("")
+  defaultCc            String   @default("")
+  defaultBcc           String   @default("")
+  defaultSubject       String   @default("Order Specification - {order_name}")
+  defaultComments      String?  @default("")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model EmailLog {
+  id           String   @id @default(uuid())
+  shop         String
+  orderId      String
+  orderName    String
+  recipient    String
+  cc           String?
+  bcc          String?
+  subject      String
+  comments     String?
+  status       String   // "SENT" | "FAILED"
+  errorMessage String?
+  itemsSummary String?  // JSON stringified summary of sent line items & selected options
+  sentAt       DateTime @default(now())
+}
+

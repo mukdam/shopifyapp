@@ -1,0 +1,46 @@
+# Dependencies
+node_modules
+/.pnp
+.pnp.js
+
+# Testing and build
+build
+dist
+.react-router
+.cache
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Shopify CLI local state
+.shopify
+
+# SQLite database
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Media files
+*.mp4
+
+# Local themes and extensions (not deployed to Vercel)
+base-commerce-theme/
+minimum-shopify-theme/
+extensions/
+
